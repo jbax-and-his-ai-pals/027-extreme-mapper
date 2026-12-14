@@ -1,0 +1,13 @@
+# Build and verification outputs
+build/
+dev/demos/*/build/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Visual Studio / IDE
+.vs/
+*.user
+*.suo
