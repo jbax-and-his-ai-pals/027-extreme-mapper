@@ -8,7 +8,8 @@ MMCX_HDR_BYTE8  = $0F   ; mapper high nibble = $0F -> $0F01 = 3841
 ; Control & Status Registers ($5000-$503F)
 MMCX_CTRL       = $5000 ; bit0: CANVAS_EN, bit1: SWAP_REQ, bit2: AUTO_TICK, bit7: IRQ_EN
 MMCX_STATUS     = $5001 ; bit0: IRQ, bit6: IN_FRAME, bit7: VBLANK
-MMCX_MODE       = $5002 ; 0=Raw, 1=Gfx3D, 2=ColonySim, 3=WorldStream
+MMCX_MODE       = $5002 ; 0=Raw, 1=Gfx3D, 2=ColonySim, 3=WorldStream, 4=Crypt3D, 5=TurboOutrun, 6=FractalScope, 7=VoxelFlight, 8=SynthStudio,
+                        ; 9=GalaxyForge, 10=NeonPinball, 11=Murmuration, 12=ClothLab
 MMCX_CMD        = $5003 ; 1=Step+Swap, 2=Reset kernel
 MMCX_IRQ_LINE   = $5004
 MMCX_PRG0       = $5005
@@ -47,6 +48,23 @@ MB_SFX          = $6010
 MB_STAT1        = $6011
 MB_STAT2        = $6012
 MB_STAT3        = $6013
+
+; Kernel-specific inputs & audio bridge
+MB_IN0          = $6004
+MB_IN1          = $6005
+MB_IN2          = $6006
+MB_IN3          = $6007
+MB_AUD0_LO      = $6020
+MB_AUD0_HI      = $6021
+MB_AUD0_VOL     = $6022
+MB_AUD1_LO      = $6024
+MB_AUD1_HI      = $6025
+MB_AUD1_VOL     = $6026
+MB_AUD2_LO      = $6028
+MB_AUD2_HI      = $6029
+MB_AUD2_VOL     = $602A
+MB_AUD_PERC     = $602C
+MB_AUD_PVOL     = $602D
 
 ; NES PPU / APU / Joypad
 PPUCTRL   = $2000

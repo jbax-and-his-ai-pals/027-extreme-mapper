@@ -10,6 +10,15 @@
 #include "NES/Mappers/Homebrew/MmcxAudio.h"
 #include "NES/Mappers/Homebrew/MmcxCanvas.h"
 #include "NES/Mappers/Homebrew/MmcxKernels.h"
+#include "NES/Mappers/Homebrew/MmcxKernelRaycaster.h"
+#include "NES/Mappers/Homebrew/MmcxKernelRacer.h"
+#include "NES/Mappers/Homebrew/MmcxKernelFractal.h"
+#include "NES/Mappers/Homebrew/MmcxKernelVoxel.h"
+#include "NES/Mappers/Homebrew/MmcxKernelTracker.h"
+#include "NES/Mappers/Homebrew/MmcxKernelGalaxy.h"
+#include "NES/Mappers/Homebrew/MmcxKernelPinball.h"
+#include "NES/Mappers/Homebrew/MmcxKernelFlock.h"
+#include "NES/Mappers/Homebrew/MmcxKernelCloth.h"
 
 // MMCX: Extreme PPU-Coherent Coprocessor Mapper (NES 2.0 Mapper 3841)
 // Obeys the 72-pin connector rule (docs/spec-v0.1.md):
@@ -52,6 +61,8 @@ private:
 	uint8_t _canX = 0;
 	uint8_t _canY = 0;
 	uint8_t _canAttr = 0;
+	uint8_t _planeLo = 0;
+	uint8_t _overlayCtrl = 0;
 
 	// Shared mailbox & RAM ($6000-$7FFF)
 	uint8_t _mailbox[0x2000] = {};
@@ -62,6 +73,15 @@ private:
 	MmcxKernel3D _k3d;
 	MmcxKernelColony _kColony;
 	MmcxKernelWorld _kWorld;
+	MmcxKernelRaycaster _kRay;
+	MmcxKernelRacer _kRacer;
+	MmcxKernelFractal _kFractal;
+	MmcxKernelVoxel _kVoxel;
+	MmcxKernelTracker _kTracker;
+	MmcxKernelGalaxy _kGalaxy;
+	MmcxKernelPinball _kPinball;
+	MmcxKernelFlock _kFlock;
+	MmcxKernelCloth _kCloth;
 
 	bool IsBgFetch() const { return (_n >= 1 && _n <= 32) || _n == 41 || _n == 42; }
 	int FetchLine() const { return _n >= 41 ? _line + 1 : _line; }
@@ -81,6 +101,15 @@ private:
 			case 1: _k3d.Step(_canvas, _mailbox); break;
 			case 2: _kColony.Step(_canvas, _mailbox); break;
 			case 3: _kWorld.Step(_canvas, _mailbox); break;
+			case 4: _kRay.Step(_canvas, _mailbox); break;
+			case 5: _kRacer.Step(_canvas, _mailbox); break;
+			case 6: _kFractal.Step(_canvas, _mailbox); break;
+			case 7: _kVoxel.Step(_canvas, _mailbox); break;
+			case 8: _kTracker.Step(_canvas, _mailbox); break;
+			case 9: _kGalaxy.Step(_canvas, _mailbox); break;
+			case 10: _kPinball.Step(_canvas, _mailbox); break;
+			case 11: _kFlock.Step(_canvas, _mailbox); break;
+			case 12: _kCloth.Step(_canvas, _mailbox); break;
 			default: break;
 		}
 	}
@@ -91,6 +120,15 @@ private:
 			case 1: _k3d.Reset(); break;
 			case 2: _kColony.Reset(); break;
 			case 3: _kWorld.Reset(); break;
+			case 4: _kRay.Reset(); break;
+			case 5: _kRacer.Reset(); break;
+			case 6: _kFractal.Reset(); break;
+			case 7: _kVoxel.Reset(); break;
+			case 8: _kTracker.Reset(); break;
+			case 9: _kGalaxy.Reset(); break;
+			case 10: _kPinball.Reset(); break;
+			case 11: _kFlock.Reset(); break;
+			case 12: _kCloth.Reset(); break;
 			default: _canvas.Clear(0, 0); break;
 		}
 	}
@@ -161,6 +199,15 @@ protected:
 		_k3d.Reset();
 		_kColony.Reset();
 		_kWorld.Reset();
+		_kRay.Reset();
+		_kRacer.Reset();
+		_kFractal.Reset();
+		_kVoxel.Reset();
+		_kTracker.Reset();
+		_kGalaxy.Reset();
+		_kPinball.Reset();
+		_kFlock.Reset();
+		_kCloth.Reset();
 		_canvas.Clear(0, 0);
 		_canvas.Swap();
 		_canvas.Clear(0, 0);
@@ -184,6 +231,7 @@ protected:
 		_prgBanks[1] = 1;
 		_prgBanks[2] = 2;
 		_chrBank = 0;
+		_overlayCtrl = _planeLo = 0;
 		SelectPrgPage(0, 0);
 		SelectPrgPage(1, 1);
 		SelectPrgPage(2, -2);
@@ -197,6 +245,15 @@ protected:
 		_k3d.Reset();
 		_kColony.Reset();
 		_kWorld.Reset();
+		_kRay.Reset();
+		_kRacer.Reset();
+		_kFractal.Reset();
+		_kVoxel.Reset();
+		_kTracker.Reset();
+		_kGalaxy.Reset();
+		_kPinball.Reset();
+		_kFlock.Reset();
+		_kCloth.Reset();
 		_canvas.Clear(0, 0);
 		_canvas.Swap();
 		_canvas.Clear(0, 0);
@@ -312,6 +369,7 @@ protected:
 			case 0x5006: _prgBanks[1] = value; UpdatePrg(); break;
 			case 0x5007: _prgBanks[2] = value; UpdatePrg(); break;
 			case 0x5008: _chrBank = value; SelectChrPage8x(0, _chrBank * 8); break;
+			case 0x5009: _overlayCtrl = value & 3; break;
 			case 0x5010: _canX = value; break;
 			case 0x5011: _canY = value; break;
 			case 0x5012: _canAttr = value & 0x03; break;
@@ -322,6 +380,20 @@ protected:
 			case 0x5014:
 				_canvas.Clear(value & 0x03, (value >> 2) & 0x03);
 				break;
+			case 0x5015: _planeLo = value; break;
+			case 0x5016: {
+				// Upload a whole 8x1 group, including transparent pixels.
+				if(_canY < MmcxCanvas::Height) {
+					auto& b = _canvas.Back();
+					int col = _canX >> 3;
+					b.lo[_canY][col] = _planeLo;
+					b.hi[_canY][col] = value;
+					b.attr[_canY][col] = _canAttr;
+				}
+				_canX += 8;
+				if(_canX < 8) _canY++;
+				break;
+			}
 		}
 	}
 
@@ -337,6 +409,12 @@ protected:
 
 		if(!_inFrame || !(_ctrl & CtrlCanvasEn)) {
 			return InternalReadVram(addr);
+		}
+
+		// The ROM reserves pattern table 1 for sprites. Tile number and
+		// row come from the PPU address, including its normal flip logic.
+		if((_overlayCtrl & 1) && addr >= 0x1000 && addr < 0x2000 && !IsBgFetch()) {
+			return _mailbox[0x1000 + ((_overlayCtrl & 2) << 10) + (addr & 0x7FF)];
 		}
 
 		if(addr >= 0x2000 && addr <= 0x2FFF) {
@@ -368,6 +446,7 @@ protected:
 		SV(_ntReadCounter); SV(_lastPpuReadAddr);
 		SV(_ctrl); SV(_status); SV(_mode); SV(_irqLine); SV(_chrBank);
 		SV(_swapPending); SV(_canX); SV(_canY); SV(_canAttr);
+		SV(_planeLo); SV(_overlayCtrl);
 		SVArray(_prgBanks, 3);
 		SVArray(_mailbox, sizeof(_mailbox));
 		SVArray(_canvas._buf[0].lo, sizeof(_canvas._buf[0].lo));

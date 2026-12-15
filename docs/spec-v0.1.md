@@ -46,6 +46,15 @@ When `MMCX_CTRL` bit 0 (`CANVAS_EN`) is set, the cartridge overrides background 
   - `1`: **Gfx3D** — 60fps 3D flat-shaded & Bayer-dithered polygon/starfield rasterizer
   - `2`: **ColonySim** — 60Hz cellular automata (water/lava/sand) + autonomous colonists
   - `3`: **WorldStream** — Seamless multi-biome world streamer (virtual multi-GB address space)
+  - `4`: **Crypt3D** — 60fps DDA first-person dungeon raycaster with textured walls, fog, enemies, and minimap
+  - `5`: **TurboOutrun** — Mode-7 / Super Scaler pseudo-3D arcade racer with parallax sky, hills, curves, and rivals
+  - `6`: **FractalScope** — Real-time Mandelbrot/Julia/Plasma/Tunnel demoscene explorer with audio visualizer
+  - `7`: **VoxelFlight** — Real-time Comanche-style voxel terrain flight with checkpoint rings
+  - `8`: **SynthStudio** — 4-track × 16-step interactive MMCX expansion synth tracker with live oscilloscopes
+  - `9`: **GalaxyForge** — 4096-star colliding-galaxy n-body sandbox (merger, flyby, ring, triple) with orbit camera
+  - `10`: **NeonPinball** — 8-substep physics pinball table: flippers, pop bumpers, slingshots, drop targets, lanes, saucer, autoplay attract
+  - `11`: **Murmuration** — up to 1200 starling boids with startle waves, player or auto hawk, dithered sunset & lake
+  - `12`: **ClothLab** — tearable 3D Verlet cloth (curtain, flag, laundry) with wind, grab and cut, two-sided shaded triangles
 - `$5003` (`MMCX_CMD`, W): Write `1` to immediately execute one coprocessor step & queue swap; write `2` to reset the active coprocessor kernel.
 - `$5004` (`MMCX_IRQ_LINE`, W): Scanline number (`0..239`) for `/IRQ`.
 - `$5005–$5007` (`PRG_BANK0..2`, W): 8 KB PRG-ROM bank for `$8000`, `$A000`, `$C000`.
@@ -78,3 +87,4 @@ Each coprocessor kernel reads/writes structured state in `$6000–$60FF`:
 - **`$6002–$6003` (`FRAME_CNT`, R):** 16-bit coprocessor frame counter
 - **`$6004–$600F`:** Kernel-specific inputs (camera, cursor, action, world coords)
 - **`$6010–$603F`:** Kernel-specific telemetry read back by 6502 (score, HP, hull, depth, biome ID, colonist count, resource counts, SFX event triggers so 6502 can fire crisp 2A03 sound effects!)
+- **`$6020–$602D` (Audio Bridge Convention):** Used by `SynthStudio` (Mode 8) to mirror live MMCX expansion audio register values (`$5020–$502D`) for the 6502 to commit each frame. Modes 9–12 drive the same bridge from a shared kernel-side music player (`MmcxMusic.h`) with the shared 6502 shell `dev/common/bridge.inc`, which also maps `MB_SFX` bits to 2A03 hits: bit0 percussion retrigger, bit1 high blip, bit2 noise burst, bit3 low thud, bit4 rising chirp.

@@ -4,7 +4,7 @@ local frame = 0
 
 emu.addEventCallback(function()
     if frame >= 30 and frame <= 120 then
-        emu.setInput(0, { right = true, a = (frame % 10 < 5) })
+        emu.setInput({ right = true, a = (frame % 10 < 5) }, 0)
     end
 end, emu.eventType.inputPolled)
 

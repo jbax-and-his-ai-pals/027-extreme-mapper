@@ -69,6 +69,27 @@ public:
 		}
 	}
 
+	void VLine(int x, int y0, int y1, uint8_t color, uint8_t pal)
+	{
+		if((unsigned)x >= Width) return;
+		if(y0 > y1) std::swap(y0, y1);
+		if(y1 < 0 || y0 >= Height) return;
+		y0 = std::max(0, y0);
+		y1 = std::min(Height - 1, y1);
+		for(int y = y0; y <= y1; y++) {
+			SetPixel(x, y, color, pal);
+		}
+	}
+
+	void DrawRect(int x, int y, int w, int h, uint8_t color, uint8_t pal)
+	{
+		if(w <= 0 || h <= 0) return;
+		HLine(x, x + w - 1, y, color, pal);
+		HLine(x, x + w - 1, y + h - 1, color, pal);
+		VLine(x, y, y + h - 1, color, pal);
+		VLine(x + w - 1, y, y + h - 1, color, pal);
+	}
+
 	void FillRect(int x, int y, int w, int h, uint8_t color, uint8_t pal)
 	{
 		int x1 = std::min(Width - 1, x + w - 1);
@@ -188,6 +209,14 @@ public:
 			case '/': { static const uint8_t g[6]={0x1,0x2,0x2,0x4,0x4,0x8}; return g[row]; }
 			case '.': { static const uint8_t g[6]={0x0,0x0,0x0,0x0,0x0,0x4}; return g[row]; }
 			case '!': { static const uint8_t g[6]={0x4,0x4,0x4,0x4,0x0,0x4}; return g[row]; }
+			case '#': { static const uint8_t g[6]={0xA,0xF,0xA,0xA,0xF,0xA}; return g[row]; }
+			case '>': { static const uint8_t g[6]={0x8,0x4,0x2,0x4,0x8,0x0}; return g[row]; }
+			case '<': { static const uint8_t g[6]={0x2,0x4,0x8,0x4,0x2,0x0}; return g[row]; }
+			case '%': { static const uint8_t g[6]={0x9,0x2,0x2,0x4,0x4,0x9}; return g[row]; }
+			case '=': { static const uint8_t g[6]={0x0,0xF,0x0,0xF,0x0,0x0}; return g[row]; }
+			case '(': { static const uint8_t g[6]={0x2,0x4,0x4,0x4,0x4,0x2}; return g[row]; }
+			case ')': { static const uint8_t g[6]={0x4,0x2,0x2,0x2,0x2,0x4}; return g[row]; }
+			case '*': { static const uint8_t g[6]={0x0,0xA,0x4,0xA,0x0,0x0}; return g[row]; }
 			default:  return 0;
 		}
 	}

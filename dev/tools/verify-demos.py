@@ -1,4 +1,4 @@
-"""Verify all three MMCX demos in a portable Mesen2 --testrunner instance."""
+"""Verify all MMCX demos in a portable Mesen2 --testrunner instance."""
 import os
 import pathlib
 import shutil
@@ -14,7 +14,11 @@ MESEN = PORTABLE / "Mesen.exe"
 LUA = ROOT / "dev/tools/verify.lua"
 OUT = ROOT / "build/verify"
 
-DEMOS = ["starflight3d", "colonysim", "worldstream"]
+DEMOS = [
+    "starflight3d", "colonysim", "worldstream", "crypt3d", "turbooutrun",
+    "fractalscope", "voxelflight", "synthstudio", "galaxyforge", "neonpinball",
+    "murmuration", "clothlab", "riftloop", "lumen", "petalwave",
+]
 
 
 def setup_portable():
@@ -47,7 +51,7 @@ def main() -> int:
         env["MMCX_VERIFY_RAW"] = str(raw)
         env["MMCX_VERIFY_NAME"] = name
         res = subprocess.run(
-            [str(MESEN), "--testrunner", str(rom), str(LUA), "--debug.scriptWindow.allowIoOsAccess=true", "--timeout=20"],
+            [str(MESEN), "--testrunner", str(rom), str(LUA), "--debug.scriptWindow.allowIoOsAccess=true", "--nes.port1.type=NesController", "--timeout=20"],
             env=env,
             capture_output=True,
             text=True,
